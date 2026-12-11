@@ -1,1 +1,13 @@
-{"rewrites":[{"source":"/health","destination":"/api/health"}]}
+{
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/health"
+    }
+  ],
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "prod-ca-2021.crt"
+    }
+  }
+}
