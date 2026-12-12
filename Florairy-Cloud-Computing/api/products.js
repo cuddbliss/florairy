@@ -9,14 +9,10 @@ function db() {
     process.env.POSTGRES_URL ||
     process.env.DATABASE_URL;
 
-  if (!url) {
-    throw new Error('Database not configured');
-  }
-
   const certificate = process.env.SUPABASE_CA_CERT;
 
-  if (!certificate) {
-    throw new Error('SSL certificate not configured');
+  if (!url || !certificate) {
+    throw new Error('Database not configured');
   }
 
   const connectionUrl = new URL(url);
@@ -47,19 +43,12 @@ function db() {
 
 export async function setup() {
   const p = db();
-
-  await p.query(`
-    CREATE TABLE IF NOT EXISTS products (
-      id BIGSERIAL PRIMARY KEY,
-      name VARCHAR(80) NOT NULL,
-      price NUMERIC(12,2) NOT NULL CHECK (price > 0),
-      description VARCHAR(240),
-      created_at TIMESTAMPTZ DEFAULT NOW()
-    )
-  `);
-
+  await p.query('SELECT 1');
   return p;
 }
+
+const uuid =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -73,48 +62,92 @@ export default async function handler(req, res) {
   try {
     const p = await setup();
 
+    // GET: Menampilkan katalog dan jumlah likes
     if (req.method === 'GET') {
+      const visitor =
+        typeof req.query?.visitor === 'string' &&
+        uuid.test(req.query.visitor)
+          ? req.query.visitor
+          : null;
+
       const { rows } = await p.query(`
-        SELECT id, name, price, description
-        FROM products
-        ORDER BY id DESC
-      `);
+        SELECT
+          p.id,
+          p.name,
+          p.price,
+          p.description,
+          p.image_url,
+
+          (
+            SELECT COUNT(*)::int
+            FROM public.product_likes l
+            WHERE l.product_id = p.id
+          ) AS likes,
+
+          EXISTS (
+            SELECT 1
+            FROM public.product_likes l
+            WHERE l.product_id = p.id
+            AND l.visitor_id = $1::uuid
+          ) AS liked
+
+        FROM public.products p
+        ORDER BY p.id DESC
+      `, [visitor]);
 
       return res.status(200).json(rows);
     }
 
+    // POST: Menambahkan atau menghapus like
     const {
-      name,
-      price,
-      description = ''
+      action,
+      id,
+      visitor,
+      liked
     } = req.body || {};
 
     if (
-      typeof name !== 'string' ||
-      !name.trim() ||
-      name.length > 80 ||
-      !Number.isFinite(Number(price)) ||
-      Number(price) <= 0 ||
-      Number(price) > 9999999999 ||
-      typeof description !== 'string' ||
-      description.length > 240
+      action !== 'like' ||
+      !/^\d{1,18}$/.test(String(id)) ||
+      typeof visitor !== 'string' ||
+      !uuid.test(visitor) ||
+      typeof liked !== 'boolean'
     ) {
       return res.status(400).json({
-        error: 'Invalid product'
+        error: 'Invalid request'
       });
     }
 
-    const { rows } = await p.query(
-      `INSERT INTO products (name, price, description)
-       VALUES ($1, $2, $3)
-       RETURNING *`,
-      [name.trim(), Number(price), description]
-    );
+    if (liked) {
+      await p.query(`
+        INSERT INTO public.product_likes (
+          product_id,
+          visitor_id
+        )
+        SELECT id, $2::uuid
+        FROM public.products
+        WHERE id = $1
+        ON CONFLICT DO NOTHING
+      `, [id, visitor]);
 
-    return res.status(201).json(rows[0]);
+    } else {
+      await p.query(`
+        DELETE FROM public.product_likes
+        WHERE product_id = $1
+        AND visitor_id = $2::uuid
+      `, [id, visitor]);
+    }
+
+    return res.status(200).json({
+      ok: true
+    });
 
   } catch (e) {
-    console.error('Database error:', e.code, e.message);
+    console.error(
+      'Database error:',
+      e.code,
+      e.message
+    );
 
     return res.status(503).json({
       error: 'Database unavailable'
