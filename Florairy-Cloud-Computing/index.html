@@ -89,6 +89,8 @@ nav {
   letter-spacing: 2px;
 }
 
+/* HERO SECTION */
+
 .hero {
   margin: 24px auto;
   max-width: 1250px;
@@ -140,6 +142,8 @@ nav {
   justify-self: center;
 }
 
+/* CATALOG SECTION */
+
 .section {
   max-width: 1200px;
   margin: 65px auto;
@@ -165,6 +169,8 @@ nav {
 
 .card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   background: #fffdf9;
   border: 1px solid #e4c9d0;
   padding: 12px;
@@ -176,7 +182,7 @@ nav {
   transform: translateY(-5px);
 }
 
-/* CATALOG PHOTO FRAME */
+/* PHOTO FRAME */
 
 .photo {
   aspect-ratio: 4/5;
@@ -185,8 +191,6 @@ nav {
   overflow: hidden;
   border-radius: 48% 48% 4px 4px;
 }
-
-/* REVISI: FOTO MEMENUHI FRAME TANPA DISTORSI */
 
 .photo img {
   position: absolute;
@@ -199,42 +203,153 @@ nav {
   display: block;
 }
 
-.like {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #fffaf5e8;
-  padding: 7px 12px;
+/* EVERYONE'S FAVORITE */
+
+.favorite-slot {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  padding-top: 8px;
 }
 
 .favorite {
-  position: absolute;
-  left: 8px;
-  bottom: 10px;
-  background: #dce5ed;
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--rose);
   font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .4px;
 }
+
+.favorite svg {
+  width: 13px;
+  height: 13px;
+  fill: #d99ab0;
+  stroke: #d99ab0;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+/* PRODUCT INFORMATION */
 
 .card h3 {
   font: 600 28px 'Cormorant Garamond', serif;
-  margin: 14px 0 5px;
+  margin: 5px 0;
 }
 
 .card p {
   font-size: 13px;
   min-height: 35px;
+  line-height: 1.6;
 }
 
 .price {
   color: var(--rose);
   font-weight: 600;
+  margin-top: auto;
+}
+
+/* BASKET AND LIKE BUTTONS */
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
 }
 
 .card .add {
-  width: 100%;
-  margin-top: 12px;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 12px 15px;
+  transition: background .2s, transform .2s;
 }
+
+.card .add:active {
+  transform: scale(.97);
+}
+
+/* INSTAGRAM STYLE HEART */
+
+.like {
+  position: static;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 42px;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--rose);
+  transition: transform .2s;
+}
+
+.like:hover {
+  background: transparent;
+}
+
+.like svg {
+  width: 28px;
+  height: 28px;
+  fill: transparent;
+  stroke: var(--rose);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill .25s, stroke .25s, transform .25s;
+}
+
+.like:hover svg {
+  transform: scale(1.12);
+  stroke: #d77c9b;
+}
+
+.like[aria-pressed="true"] svg {
+  fill: #df7896;
+  stroke: #df7896;
+}
+
+.like:active svg {
+  transform: scale(.85);
+}
+
+.like-count {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.like.pop svg {
+  animation: heartPop .4s ease;
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(.85);
+  }
+
+  40% {
+    transform: scale(1.3);
+  }
+
+  70% {
+    transform: scale(.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* OUR STORY */
 
 .story {
   text-align: center;
@@ -248,6 +363,8 @@ nav {
   margin: 0 0 12px;
 }
 
+/* FOOTER */
+
 .footer {
   text-align: center;
   padding: 35px;
@@ -260,6 +377,8 @@ nav {
   font-size: 12px;
   margin-top: 20px;
 }
+
+/* SHOPPING BASKET */
 
 dialog {
   border: 1px solid #d9b7c3;
@@ -305,6 +424,8 @@ dialog::backdrop {
   margin-top: 12px;
 }
 
+/* TOAST NOTIFICATION */
+
 .toast {
   position: fixed;
   bottom: 20px;
@@ -321,6 +442,7 @@ dialog::backdrop {
 /* RESPONSIVE MOBILE */
 
 @media(max-width: 750px) {
+
   header {
     flex-wrap: wrap;
     padding: 10px 4%;
@@ -373,12 +495,36 @@ dialog::backdrop {
     padding: 25px;
   }
 
-  .like {
-    top: 5px;
-    right: 5px;
+  .favorite {
+    font-size: 10px;
+    letter-spacing: 0;
   }
 
-  .favorite {
+  .favorite-slot {
+    min-height: 30px;
+  }
+
+  .product-actions {
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .card .add {
+    font-size: 11px;
+    padding: 11px 6px;
+  }
+
+  .like {
+    min-width: 32px;
+    padding: 2px;
+  }
+
+  .like svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .like-count {
     font-size: 10px;
   }
 }
@@ -387,6 +533,7 @@ dialog::backdrop {
   * {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -404,7 +551,10 @@ html {
 </div>
 
 <header>
-  <a class="logo" href="#home">Florairy</a>
+
+  <a class="logo" href="#home">
+    Florairy
+  </a>
 
   <nav>
     <a href="#home">Home</a>
@@ -412,7 +562,10 @@ html {
     <a href="#story">Our Story</a>
   </nav>
 
-  <button id="bag">♡ My basket (0)</button>
+  <button id="bag">
+    ♡ My basket (0)
+  </button>
+
 </header>
 
 <main>
@@ -420,8 +573,12 @@ html {
   <!-- HERO SECTION -->
 
   <section class="hero" id="home">
+
     <div class="hero-copy">
-      <span class="eyebrow">Once upon a bloom</span>
+
+      <span class="eyebrow">
+        Once upon a bloom
+      </span>
 
       <h1 class="script">
         A little garden<br>of wishes
@@ -434,23 +591,34 @@ html {
       <a class="cta" href="#catalog">
         Enter the garden ♡
       </a>
+
     </div>
 
     <img
       src="/assets/hero.webp"
       alt="A fairy-tale garden with pink flowers"
     >
+
   </section>
 
   <!-- PRODUCT CATALOG -->
 
   <section class="section" id="catalog">
+
     <div class="heading">
-      <span class="eyebrow">The flower atelier</span>
 
-      <h2>Pick your little bloom</h2>
+      <span class="eyebrow">
+        The flower atelier
+      </span>
 
-      <p>Something lovely for someone lovely.</p>
+      <h2>
+        Pick your little bloom
+      </h2>
+
+      <p>
+        Something lovely for someone lovely.
+      </p>
+
     </div>
 
     <div class="grid" id="products">
@@ -458,18 +626,23 @@ html {
     </div>
 
     <p class="status" id="status" role="status"></p>
+
   </section>
 
   <!-- OUR STORY -->
 
   <section class="section story" id="story">
-    <h2>Once upon a fairy tale</h2>
+
+    <h2>
+      Once upon a fairy tale
+    </h2>
 
     <p>
       Florairy brings flora and fairy together, turning little
       gestures into beautiful memories. Every bouquet is a wish,
       wrapped with love.
     </p>
+
   </section>
 
 </main>
@@ -477,17 +650,26 @@ html {
 <!-- FOOTER -->
 
 <footer class="footer">
+
   Florairy ♡ Flowers with a little magic<br>
+
   Lovingly created by Nathania Valentina<br>
+
   241011701180 · Cloud Computing<br>
+
   © 2026 Florairy
+
 </footer>
 
 <!-- SHOPPING BASKET -->
 
 <dialog id="cart">
 
-  <button class="close" id="close" aria-label="Close basket">
+  <button
+    class="close"
+    id="close"
+    aria-label="Close basket"
+  >
     ×
   </button>
 
@@ -527,19 +709,48 @@ const esc = s =>
     "'": '&#39;'
   }[c]));
 
+/* HEART ICON */
+
+const heartIcon = `
+  <svg
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path d="
+      M20.84 4.61
+      a5.5 5.5 0 0 0-7.78 0
+      L12 5.67
+      l-1.06-1.06
+      a5.5 5.5 0 0 0-7.78 7.78
+      l1.06 1.06
+      L12 21.23
+      l7.78-7.78
+      1.06-1.06
+      a5.5 5.5 0 0 0 0-7.78
+      Z
+    "/>
+  </svg>
+`;
+
 /* VISITOR ID */
 
 let visitor = localStorage.getItem('florairyVisitor');
 
 if (!visitor) {
   visitor = crypto.randomUUID();
-  localStorage.setItem('florairyVisitor', visitor);
+
+  localStorage.setItem(
+    'florairyVisitor',
+    visitor
+  );
 }
 
 let products = [];
 let basket = [];
 
 try {
+
   basket = JSON.parse(
     localStorage.getItem('florairyBasket') || '[]'
   );
@@ -547,6 +758,7 @@ try {
   if (!Array.isArray(basket)) {
     basket = [];
   }
+
 } catch {}
 
 const wrapPrice = 5000;
@@ -556,7 +768,9 @@ let timer;
 /* TOAST NOTIFICATION */
 
 function toast(s) {
+
   $('toast').textContent = s;
+
   $('toast').style.display = 'block';
 
   clearTimeout(timer);
@@ -570,6 +784,7 @@ function toast(s) {
 /* SAVE BASKET */
 
 function save() {
+
   localStorage.setItem(
     'florairyBasket',
     JSON.stringify(basket)
@@ -584,9 +799,12 @@ function save() {
 /* LOAD PRODUCTS FROM DATABASE */
 
 async function load() {
+
   try {
+
     const r = await fetch(
-      '/api/products?visitor=' + encodeURIComponent(visitor),
+      '/api/products?visitor=' +
+      encodeURIComponent(visitor),
       { cache: 'no-store' }
     );
 
@@ -607,11 +825,13 @@ async function load() {
     save();
 
   } catch {
+
     $('status').textContent =
       'Unable to load the garden. Please refresh.';
 
     $('products').textContent =
       'Flowers are temporarily unavailable.';
+
   }
 }
 
@@ -636,34 +856,61 @@ function render() {
           alt="${esc(p.name)}"
         >
 
-        <button
-          class="like"
-          data-like="${esc(p.id)}"
-          aria-pressed="${!!p.liked}"
-          aria-label="Like ${esc(p.name)}"
-        >
-          ${p.liked ? '♥' : '♡'} ${Number(p.likes) || 0}
-        </button>
+      </div>
+
+      <div class="favorite-slot">
 
         ${
           max > 0 && Number(p.likes) === max
-            ? '<span class="favorite">Everyone’s favorite ✧</span>'
+            ? `
+              <span class="favorite">
+                ${heartIcon}
+                Everyone’s favorite
+              </span>
+            `
             : ''
         }
 
       </div>
 
-      <h3>${esc(p.name)}</h3>
+      <h3>
+        ${esc(p.name)}
+      </h3>
 
-      <p>${esc(p.description)}</p>
+      <p>
+        ${esc(p.description)}
+      </p>
 
       <div class="price">
         ${money(p.price)}
       </div>
 
-      <button class="add" data-add="${esc(p.id)}">
-        Add to basket ♡
-      </button>
+      <div class="product-actions">
+
+        <button
+          class="add"
+          data-add="${esc(p.id)}"
+        >
+          Add to basket ♡
+        </button>
+
+        <button
+          class="like"
+          data-like="${esc(p.id)}"
+          aria-pressed="${!!p.liked}"
+          aria-label="Like ${esc(p.name)}"
+          title="${p.liked ? 'Unlike' : 'Like'}"
+        >
+
+          ${heartIcon}
+
+          <span class="like-count">
+            ${Number(p.likes) || 0}
+          </span>
+
+        </button>
+
+      </div>
 
     </article>
 
@@ -680,6 +927,8 @@ $('products').onclick = async e => {
 
   if (!b) return;
 
+  /* ADD PRODUCT */
+
   if (b.dataset.add) {
 
     const id = b.dataset.add;
@@ -687,20 +936,27 @@ $('products').onclick = async e => {
     const x = basket.find(x => x.id === id);
 
     if (x) {
+
       x.qty++;
+
     } else {
+
       basket.push({
         id,
         qty: 1,
         ribbon: 'Pink',
         wrap: false
       });
+
     }
 
     save();
 
     toast('A little bloom added ♡');
+
   }
+
+  /* LIKE PRODUCT */
 
   if (b.dataset.like && !liking) {
 
@@ -711,11 +967,17 @@ $('products').onclick = async e => {
     if (!p) return;
 
     liking = true;
+
     b.disabled = true;
+
+    const productId = String(p.id);
+
+    const nextLiked = !p.liked;
 
     try {
 
       const r = await fetch('/api/products', {
+
         method: 'POST',
 
         headers: {
@@ -726,13 +988,34 @@ $('products').onclick = async e => {
           action: 'like',
           id: p.id,
           visitor,
-          liked: !p.liked
+          liked: nextLiked
         })
+
       });
 
       if (!r.ok) throw Error();
 
       await load();
+
+      /* HEART ANIMATION AFTER DATABASE UPDATE */
+
+      const updatedButton = Array.from(
+        $('products').querySelectorAll('[data-like]')
+      ).find(
+        button => button.dataset.like === productId
+      );
+
+      if (updatedButton && nextLiked) {
+
+        updatedButton.classList.add('pop');
+
+        setTimeout(() => {
+
+          updatedButton.classList.remove('pop');
+
+        }, 400);
+
+      }
 
     } catch {
 
@@ -741,10 +1024,13 @@ $('products').onclick = async e => {
     } finally {
 
       liking = false;
+
       b.disabled = false;
 
     }
+
   }
+
 };
 
 /* CALCULATE TOTAL */
@@ -782,7 +1068,10 @@ function drawCart() {
 
       <div class="cartline">
 
-        <strong>${esc(p.name)}</strong>
+        <strong>
+          ${esc(p.name)}
+        </strong>
+
         · ${money(p.price)}
 
         <p>
@@ -810,9 +1099,11 @@ function drawCart() {
           <select data-r="${i}">
 
             ${['Pink', 'Blue', 'White', 'Black'].map(c => `
+
               <option ${c === x.ribbon ? 'selected' : ''}>
                 ${c}
               </option>
+
             `).join('')}
 
           </select>
@@ -844,13 +1135,17 @@ function drawCart() {
   $('checkout').disabled = !basket.length;
 
   save();
+
 }
 
 /* OPEN AND CLOSE BASKET */
 
 $('bag').onclick = () => {
+
   drawCart();
+
   $('cart').showModal();
+
 };
 
 $('close').onclick = () =>
@@ -875,12 +1170,15 @@ $('items').onclick = e => {
     basket[i].qty += Number(b.dataset.d);
 
     if (basket[i].qty <= 0) {
+
       basket.splice(i, 1);
+
     }
 
   }
 
   drawCart();
+
 };
 
 /* RIBBON AND BUBBLE WRAP */
@@ -890,14 +1188,19 @@ $('items').onchange = e => {
   const t = e.target;
 
   if (t.dataset.r !== undefined) {
+
     basket[Number(t.dataset.r)].ribbon = t.value;
+
   }
 
   if (t.dataset.w !== undefined) {
+
     basket[Number(t.dataset.w)].wrap = t.checked;
+
   }
 
   drawCart();
+
 };
 
 /* WHATSAPP CHECKOUT */
@@ -925,6 +1228,7 @@ $('checkout').onclick = () => {
     '_blank',
     'noopener,noreferrer'
   );
+
 };
 
 /* INITIALIZE WEBSITE */
