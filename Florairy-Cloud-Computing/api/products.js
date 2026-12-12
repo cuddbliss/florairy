@@ -1,34 +1,48 @@
+
 import pg from 'pg';
-import fs from 'node:fs';
-import path from 'node:path';
 
 const { Pool } = pg;
 let pool;
 
 function db() {
-  const url = process.env.POSTGRES_URL || process.env.DATABASE_URL;
+  const url =
+    process.env.POSTGRES_URL ||
+    process.env.DATABASE_URL;
 
   if (!url) {
     throw new Error('Database not configured');
   }
 
+  const certificate = process.env.SUPABASE_CA_CERT;
+
+  if (!certificate) {
+    throw new Error('SSL certificate not configured');
+  }
+
   const connectionUrl = new URL(url);
 
-  for (const key of ['sslmode', 'sslrootcert', 'sslcert', 'sslkey']) {
+  for (const key of [
+    'sslmode',
+    'sslrootcert',
+    'sslcert',
+    'sslkey'
+  ]) {
     connectionUrl.searchParams.delete(key);
   }
 
-  return pool ||= new Pool({
-    connectionString: connectionUrl.toString(),
-    ssl: {
-  ca: process.env.SUPABASE_CA_CERT.replace(/\\n/g, '\n'),
-  rejectUnauthorized: true
-},
-      rejectUnauthorized: true
-    },
-    max: 1,
-    connectionTimeoutMillis: 10000
-  });
+  if (!pool) {
+    pool = new Pool({
+      connectionString: connectionUrl.toString(),
+      ssl: {
+        ca: certificate.replace(/\\n/g, '\n').trim(),
+        rejectUnauthorized: true
+      },
+      max: 1,
+      connectionTimeoutMillis: 10000
+    });
+  }
+
+  return pool;
 }
 
 export async function setup() {
@@ -66,10 +80,14 @@ export default async function handler(req, res) {
         ORDER BY id DESC
       `);
 
-      return res.json(rows);
+      return res.status(200).json(rows);
     }
 
-    const { name, price, description = '' } = req.body || {};
+    const {
+      name,
+      price,
+      description = ''
+    } = req.body || {};
 
     if (
       typeof name !== 'string' ||
