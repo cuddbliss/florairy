@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Florairy | Garden Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e9cbd2;
+  --blue: #dce5ed;
+  --ink: #604b53;
+  --paper: #fffaf5;
+  --rose: #a65d78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px 'DM Sans', sans-serif;
+}
+
+.ribbon {
+  background: var(--blue);
+  text-align: center;
+  padding: 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  border-bottom: 1px solid #e4c9d0;
+}
+
+.logo {
+  font: 46px 'Great Vibes', cursive;
+  color: var(--rose);
+  text-decoration: none;
+}
+
+.back {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 13px;
+  border: 1px solid #d9b7c3;
+  border-radius: 30px;
+  padding: 10px 18px;
+}
+
+.back:hover {
+  background: var(--pink);
+}
+
+main {
+  max-width: 650px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+h1 {
+  font: 65px 'Great Vibes', cursive;
+  color: var(--rose);
+  margin: 12px 0;
+}
+
+.heading p {
+  font-size: 13px;
+}
+
+.panel {
+  padding: 35px;
+  background: #f7e9ec;
+  border: 1px solid #d8b4c0;
+  outline: 1px solid #d8b4c0;
+  outline-offset: -7px;
+  box-shadow: 0 10px 35px #80566a0b;
+}
+
+.panel h2 {
+  font: 600 30px 'Cormorant Garamond', serif;
+  margin: 0 0 25px;
+  text-align: center;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #d9b7c3;
+  background: #fffdf9;
+  color: var(--ink);
+  font: inherit;
+  padding: 13px 15px;
+  border-radius: 9px;
+  outline: none;
+  transition: .2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px #e9cbd280;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.hint {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 6px;
+  color: #927580;
+}
+
+.preview {
+  width: 150px;
+  aspect-ratio: 4/5;
+  margin: 15px auto 25px;
+  border-radius: 48% 48% 4px 4px;
+  overflow: hidden;
+  background: #fffaf5;
+  border: 1px solid #d9b7c3;
+  display: grid;
+  place-items: center;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.preview span {
+  font-size: 12px;
+  color: var(--rose);
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  border: 1px solid #b9cad7;
+  background: var(--blue);
+  color: var(--ink);
+  font: inherit;
+  padding: 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #cbdce8;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status {
+  display: none;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 18px;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.status.success {
+  display: block;
+  background: #e3eddf;
+  color: #426447;
+}
+
+.status.error {
+  display: block;
+  background: #f5dce3;
+  color: #a04460;
+}
+
+footer {
+  border-top: 1px solid #e4c9d0;
+  text-align: center;
+  padding: 30px;
+  margin-top: 50px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px 5%;
+  }
+
+  .logo {
+    font-size: 38px;
+  }
+
+  .back {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+
+  main {
+    margin: 30px auto;
+    padding: 0 15px;
+  }
+
+  h1 {
+    font-size: 50px;
+  }
+
+  .panel {
+    padding: 25px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ribbon">
+  ✧ FLORAIRY GARDEN MANAGEMENT ✧
+</div>
+
+<header>
+  <a class="logo" href="/">Florairy</a>
+
+  <a class="back" href="/">
+    ← Back to the garden
+  </a>
+</header>
+
+<main>
+
+  <div class="heading">
+
+    <span class="eyebrow">
+      Behind the little garden
+    </span>
+
+    <h1>Garden Admin</h1>
+
+    <p>
+      Plant a little bloom and let the garden grow.
+    </p>
+
+  </div>
+
+  <section class="panel">
+
+    <h2>Add a new bloom ♡</h2>
+
+    <form id="productForm">
+
+      <div class="field">
+
+        <label for="name">
+          Bouquet name
+        </label>
+
+        <input
+          type="text"
+          id="name"
+          placeholder="e.g. Lavender Dreams"
+          maxlength="80"
+          required
+        >
+
+      </div>
+
+      <div class="field">
+
+        <label for="price">
+          Price (IDR)
+        </label>
+
+        <input
+          type="number"
+          id="price"
+          placeholder="150000"
+          min="1"
+          max="9999999999"
+          step="1"
+          required
+        >
+
+        <span class="hint">
+          Enter the price without dots or commas.
+        </span>
+
+      </div>
+
+      <div class="field">
+
+        <label for="description">
+          Bouquet description
+        </label>
+
+        <textarea
+          id="description"
+          placeholder="A lovely bouquet filled with fairy magic..."
+          maxlength="240"
+          required
+        ></textarea>
+
+      </div>
+
+      <div class="field">
+
+        <label for="image">
+          Flower image URL
+        </label>
+
+        <input
+          type="text"
+          id="image"
+          placeholder="/assets/pink-petal.webp"
+          maxlength="2048"
+          required
+        >
+
+        <span class="hint">
+          Use an existing image from the assets folder
+          or a public HTTPS image URL.
+        </span>
+
+      </div>
+
+      <div class="preview">
+
+        <span id="previewText">
+          ♡<br>Image preview
+        </span>
+
+        <img
+          id="previewImage"
+          alt="Bouquet preview"
+        >
+
+      </div>
+
+      <div class="field">
+
+        <label for="adminKey">
+          Admin access key
+        </label>
+
+        <input
+          type="password"
+          id="adminKey"
+          placeholder="Enter your admin key"
+          autocomplete="off"
+          required
+        >
+
+        <span class="hint">
+          Only authorized administrators can add products.
+        </span>
+
+      </div>
+
+      <button type="submit" id="submitBtn">
+        Add to the garden ♡
+      </button>
+
+      <div
+        id="status"
+        class="status"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+  </section>
+
+</main>
+
+<footer>
+
+  Florairy ♡ Flowers with a little magic<br>
+  Nathania Valentina<br>
+  241011701180 · Cloud Computing<br>
+  © 2026 Florairy
+
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const form = $('productForm');
+
+const preview = $('previewImage');
+
+const previewText = $('previewText');
+
+function validImage(value) {
+
+  if (/^\/assets\/[a-zA-Z0-9._-]+\.(webp|png|jpg|jpeg|gif)$/i.test(value)) {
+    return true;
+  }
+
+  try {
+
+    const url = new URL(value);
+
+    return url.protocol === 'https:';
+
+  } catch {
+
+    return false;
+
+  }
+}
+
+function showStatus(message, type) {
+
+  const status = $('status');
+
+  status.textContent = message;
+
+  status.className = 'status ' + type;
+
+}
+
+/* IMAGE PREVIEW */
+
+$('image').addEventListener('input', () => {
+
+  const value = $('image').value.trim();
+
+  preview.style.display = 'none';
+
+  previewText.style.display = 'block';
+
+  previewText.textContent = '♡ Image preview';
+
+  if (validImage(value)) {
+
+    preview.src = value;
+
+  } else {
+
+    preview.removeAttribute('src');
+
+  }
+
+});
+
+preview.onload = () => {
+
+  preview.style.display = 'block';
+
+  previewText.style.display = 'none';
+
+};
+
+preview.onerror = () => {
+
+  preview.style.display = 'none';
+
+  previewText.style.display = 'block';
+
+  previewText.textContent = 'Image unavailable';
+
+};
+
+/* ADD PRODUCT TO DATABASE */
+
+form.addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const name = $('name').value.trim();
+
+  const price = Number($('price').value);
+
+  const description = $('description').value.trim();
+
+  const image_url = $('image').value.trim();
+
+  const adminKey = $('adminKey').value;
+
+  const button = $('submitBtn');
+
+  if (!name || !description || !adminKey) {
+
+    showStatus(
+      'Please complete all fields.',
+      'error'
+    );
+
+    return;
+
+  }
+
+  if (!Number.isSafeInteger(price) || price <= 0 || price > 9999999999) {
+
+    showStatus(
+      'Please enter a valid price.',
+      'error'
+    );
+
+    return;
+
+  }
+
+  if (!validImage(image_url)) {
+
+    showStatus(
+      'Please enter a valid image URL.',
+      'error'
+    );
+
+    return;
+
+  }
+
+  button.disabled = true;
+
+  button.textContent = 'Planting your little bloom...';
+
+  $('status').className = 'status';
+
+  try {
+
+    const response = await fetch('/api/products', {
+
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Admin-Key': adminKey
+      },
+
+      body: JSON.stringify({
+
+        action: 'add',
+        name,
+        price,
+        description,
+        image_url
+
+      })
+
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+
+      throw new Error(
+        result.error || 'Unable to add product.'
+      );
+
+    }
+
+    showStatus(
+      'Your little bloom has been added successfully! ♡',
+      'success'
+    );
+
+    form.reset();
+
+    preview.removeAttribute('src');
+
+    preview.style.display = 'none';
+
+    previewText.style.display = 'block';
+
+    previewText.textContent = '♡ Image preview';
+
+  } catch (error) {
+
+    showStatus(
+      error.message || 'Something went wrong. Please try again.',
+      'error'
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent = 'Add to the garden ♡';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
