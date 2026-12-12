@@ -1,4 +1,4 @@
-
+// Florairy V2 - Product images and likes
 import pg from 'pg';
 
 const { Pool } = pg;
