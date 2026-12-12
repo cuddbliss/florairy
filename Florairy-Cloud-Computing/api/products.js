@@ -21,10 +21,9 @@ function db() {
   return pool ||= new Pool({
     connectionString: connectionUrl.toString(),
     ssl: {
-      ca: fs.readFileSync(
-        path.join(process.cwd(), 'prod-ca-2021.crt'),
-        'utf8'
-      ),
+  ca: process.env.SUPABASE_CA_CERT.replace(/\\n/g, '\n'),
+  rejectUnauthorized: true
+},
       rejectUnauthorized: true
     },
     max: 1,
